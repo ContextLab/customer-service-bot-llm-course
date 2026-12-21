@@ -2,7 +2,7 @@
 
 > **Accept this assignment:** [GitHub Classroom Link](https://classroom.github.com/a/RYMMhVAL)
 >
-> **Due:** February 16, 2026 at 11:59 PM EST
+> **Due:** February 22, 2027 at 11:59 PM EST
 
 ---
 
@@ -77,7 +77,7 @@ Push your completed notebook to your GitHub Classroom repository before the dead
 - Reflection written (300-500 words)
 - All cells execute without errors
 
-**Deadline:** February 16, 2026 at 11:59 PM EST
+**Deadline:** February 22, 2027 at 11:59 PM EST
 
 ## Questions?
 
