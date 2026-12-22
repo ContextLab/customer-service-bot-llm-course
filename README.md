@@ -49,13 +49,15 @@ The data is automatically downloaded in the notebook.
 | Code Quality | 10 | Clean, well-commented code |
 | Reflection Essay | 10 | 300-500 word reflection |
 
-### Optional Bonus (up to +8 points)
+### Optional Bonus (+1 point each)
+
+Bonus points are capped at +5 on every problem set, which is out of 100.
 
 | Bonus | Points | Description |
 |-------|--------|-------------|
-| Multi-Turn Conversation | +2 | Implement ConversationManager for context tracking |
-| LLM-Based Generation | +3 | Use FLAN-T5 for response generation |
-| Hybrid Search | +2 | Combine TF-IDF and semantic scores |
+| Multi-Turn Conversation | +1 | Implement ConversationManager for context tracking |
+| LLM-Based Generation | +1 | Use FLAN-T5 for response generation |
+| Hybrid Search | +1 | Combine TF-IDF and semantic scores |
 | UMAP Visualization | +1 | Visualize the FAQ embedding space |
 
 ## Technical Requirements
