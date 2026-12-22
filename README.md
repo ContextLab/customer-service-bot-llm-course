@@ -36,6 +36,8 @@ The data is automatically downloaded in the notebook.
 
 ## Your Tasks
 
+Meeting all of the requirements earns a solid "B." Going above and beyond, or going especially deep into one or more parts of the assignment, moves your work into (potential) "A" territory.
+
 ### Required (100 points)
 
 | Component | Points | Description |
