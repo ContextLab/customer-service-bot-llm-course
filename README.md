@@ -1,6 +1,6 @@
 # Assignment 4: Context-Aware Customer Service Chatbot
 
-> **Accept this assignment:** [GitHub Classroom Link](https://classroom.github.com/a/RYMMhVAL)
+> **Start here:** [Open the notebook](https://molab.marimo.io/github/ContextLab/llm-course/blob/main/book/content/assignments/customer_service.py)
 >
 > **Due:** February 15, 2027 at 11:59 PM EST
 
@@ -61,13 +61,19 @@ The data is automatically downloaded in the notebook.
 ## Technical Requirements
 
 - All libraries are installed in the notebook
-- CPU is sufficient (Colab free tier works)
+- A CPU is enough (free molab works)
 - No API keys required
 - No external servers
 
 ## Submission
 
-Push your completed notebook to your GitHub Classroom repository before the deadline.
+### How to Submit
+
+1. **Open the starter notebook**: [open it in molab](https://molab.marimo.io/github/ContextLab/llm-course/blob/main/book/content/assignments/customer_service.py) and sign in with a Google or GitHub account. Press **Fork** to make your own copy, which molab saves for you.
+2. **Do the work** in that notebook.
+3. **Submit**: sign in with the button at the top of the notebook, then press **Submit** at the bottom. You can submit again until the deadline; your last submission counts.
+
+If the Submit button doesn't work, download the notebook from the notebook menu (a `.py` file) and upload it to this assignment on Canvas before the deadline. [More about submitting](https://context-lab.com/llm-course/assignments/).
 
 ### Checklist
 

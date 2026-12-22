@@ -24,7 +24,7 @@ customer-service-bot-llm-course/
 ## Conventions
 
 - Notebook opens in Colab via badge at top
-- Students fork via GitHub Classroom, not direct clone
+- Students work in the marimo version, `book/content/assignments/customer_service.py` in the course repository, opened in molab. The `.ipynb` here is the older Jupyter version.
 - Uses HuggingFace models (downloaded in notebook)
 
 ## Anti-Patterns
