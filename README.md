@@ -36,7 +36,7 @@ The data is automatically downloaded in the notebook.
 
 ## Your Tasks
 
-Meeting all of the requirements earns a solid "B." Going above and beyond, or going especially deep into one or more parts of the assignment, moves your work into (potential) "A" territory.
+If you meet all of the requirements, you'll earn a solid "B." To move into (potential) "A" territory, you'll need to go above and beyond, or go especially deep into one or more parts of the assignment. If you're not sure what that might look like, please ask me!
 
 ### Required (100 points)
 
@@ -53,7 +53,7 @@ Meeting all of the requirements earns a solid "B." Going above and beyond, or go
 
 ### Optional Bonus (+1 point each)
 
-Bonus points are capped at +5 on every problem set, which is out of 100.
+Each problem set is scored out of 100 points, and you can earn up to +5 bonus points on top of that.
 
 | Bonus | Points | Description |
 |-------|--------|-------------|
