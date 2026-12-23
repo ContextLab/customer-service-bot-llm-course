@@ -24,7 +24,7 @@ customer-service-bot-llm-course/
 ## Conventions
 
 - Notebook opens in Colab via badge at top
-- Students fork via GitHub Classroom, not direct clone
+- Each student gets a private repository made from this template, by invitation
 - Uses HuggingFace models (downloaded in notebook)
 
 ## Anti-Patterns

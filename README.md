@@ -1,6 +1,6 @@
 # Assignment 4: Context-Aware Customer Service Chatbot
 
-> **Accept this assignment:** [GitHub Classroom Link](https://classroom.github.com/a/RYMMhVAL)
+> **Getting your repository:** GitHub will email you an invitation to your own private repository ([details below](#getting-your-repository))
 >
 > **Due:** February 15, 2027 at 11:59 PM EST
 
@@ -71,7 +71,11 @@ Each problem set is scored out of 100 points, and you can earn up to +5 bonus po
 
 ## Submission
 
-Push your completed notebook to your GitHub Classroom repository before the deadline.
+### Getting Your Repository
+
+I'll make a private repository for you for this assignment, and GitHub will email you an invitation. You'll need to accept the invitation before you can see your repository (or push anything to it). If you can't find the email, try checking your spam folder. Invitations run out after a week, so if yours stops working, please let me know and I'll send you another one.
+
+Push your completed notebook to your private repository before the deadline.
 
 ### Checklist
 
