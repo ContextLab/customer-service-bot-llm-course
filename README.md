@@ -3,36 +3,35 @@
 > **Getting your repository:** GitHub will email you an invitation to your own private repository ([details below](#getting-your-repository))
 >
 > **Due:** February 15, 2027 at 11:59 PM EST
+>
+> Do your work in the notebook that's already in your repository (I recommend using Google Colab), then save it back to your repository before the deadline.
 
 ---
 
-**Timeline: 1 Week**
-
 ## Overview
 
-In this assignment, you will build a customer service chatbot that uses **retrieval-augmented generation (RAG)** to answer questions about a fictional company called TechCo. Your system will:
+In this assignment, you'll build a customer service chatbot for a (fictional) company called TechCo. TechCo has a list of frequently asked questions, and your chatbot's job is to find the answer when a customer asks about something in their own words. This is called **retrieval-augmented generation (RAG)**. Your system will:
 
-1. **Retrieve** relevant FAQ entries using semantic search (sentence embeddings + cosine similarity)
-2. **Compare** semantic search against a TF-IDF keyword baseline
-3. **Generate** helpful responses based on the retrieved context
+1. **Retrieve** the most relevant FAQ entries using semantic search (sentence embeddings + cosine similarity)
+2. **Compare** semantic search with a TF-IDF baseline that only looks at keywords
+3. **Generate** a helpful response, based on what it found
 
-This assignment directly applies concepts from **Lecture 17 (RAG)** and builds on your knowledge of embeddings from **Lectures 11-12**.
+I designed this to be about a week of work, and you'll have ten days to do it (February 5 to February 15). We won't get to RAG in class until Lecture 17 (February 12), but please don't wait until then to start! Sections 1 to 4 of the notebook build on the embeddings from Lectures 11 and 12, so you can do those right away.
 
 ## Learning Objectives
 
-- Apply sentence embeddings for semantic search
-- Implement cosine similarity retrieval (the same approach from Lecture 17)
-- Compare semantic search vs. keyword matching baselines
-- Build a working RAG-style chatbot with template-based response generation
-- Evaluate retrieval quality using Accuracy at k and MRR
+- Apply sentence embeddings to semantic search
+- Implement retrieval using cosine similarity (the same approach we'll cover in Lecture 17)
+- Compare semantic search with keyword matching
+- Build a working RAG-style chatbot that uses templates to generate its responses
+- Evaluate retrieval quality using accuracy at k and MRR
 
 ## Dataset
 
-We provide a **50-entry FAQ knowledge base** for TechCo covering: account access, billing, product features, shipping and returns, technical support, and general information.
+The notebook will download two files for you:
 
-We also provide **20 test queries** with ground-truth relevant FAQ IDs for evaluation.
-
-The data is automatically downloaded in the notebook.
+- `knowledge_base.json`: 50 FAQ entries for TechCo, covering account access, billing, product features, shipping and returns, technical support, and general information
+- `test_queries.json`: 20 test queries, along with the IDs of the FAQ entries that answer them
 
 ## Your Tasks
 
@@ -41,33 +40,73 @@ If you meet all of the requirements, you'll earn a solid "B." To move into (pote
 ### Required (100 points)
 
 | Component | Points | Description |
-|-----------|--------|-------------|
-| Semantic Search | 20 | Implement semantic_search() using sentence-transformers |
-| TF-IDF Baseline | 10 | Implement tfidf_search() using scikit-learn |
-| Response Generation | 15 | Implement generate_response() with confidence logic |
-| Evaluation | 20 | Implement evaluate_retrieval() and create bar chart |
-| Error Analysis | 10 | 8+ examples with explanations |
-| Interactive Demo | 5 | Implement chat() function |
-| Code Quality | 10 | Clean, well-commented code |
+|-|-|-|
+| Semantic Search | 20 | Implement `semantic_search()` using sentence-transformers |
+| TF-IDF Baseline | 10 | Implement `tfidf_search()` using scikit-learn |
+| Response Generation | 15 | Implement `generate_response()` with confidence logic |
+| Evaluation | 20 | Implement `evaluate_retrieval()` and create a bar chart |
+| Error Analysis | 10 | 8+ examples with explanations, and an analysis paragraph |
+| Interactive Demo | 5 | Implement `chat()`, and save a sample conversation |
+| Code Quality | 10 | Clean, well-commented code that runs from top to bottom |
 | Reflection Essay | 10 | 300-500 word reflection |
+
+#### Your functions need to work with other FAQs
+
+I'll also run your functions using a different company's FAQ (in the same format) when I grade your assignment. That means TechCo's questions, answers, and IDs shouldn't be written into your functions. It also helps if you keep the function names and arguments from the template (that makes your functions easier to find).
+
+#### Semantic search
+
+Embed the FAQ questions and the user's question with the same model. Then rank the FAQ entries by cosine similarity, and return the best `top_k` of them in order, along with their scores. You only need to embed the FAQ once.
+
+Please leave `all-MiniLM-L6-v2` as the model that `semantic_search()` uses. The computer that runs your code for grading isn't connected to the internet, so it can't download anything else. If you're curious about how another model would do, I'd love to see it! Just put it in a separate function.
+
+#### TF-IDF baseline
+
+Fit your baseline to the FAQ, process the user's question in the same way, and return your results in the same format as `semantic_search()`. You should always return `top_k` results, even when some of the scores are 0. (If a question doesn't share any words with the FAQ, then *all* of the scores will be 0 and the order is arbitrary. Keep an eye out for that when you look at your results.)
+
+#### Response generation
+
+What your chatbot says should be based on what it retrieved, and on how confident it is:
+- If the top score is at least 0.7, give the answer
+- If the top score is at least 0.4, offer the top 2 or 3 matches as options
+- Otherwise, tell the user that you don't know
+
+The two cutoffs are arguments to the function, so you can try out other values.
+
+#### Evaluation
+
+Report accuracy at 1, 3, and 5, along with MRR, for both of your search methods, using all 20 test queries. Then make a bar chart to compare them.
+
+To score a query, ask the search function for as many results as your largest k (so, 5) and look for the first relevant entry. Some queries have several relevant entries, and finding any one of them counts. If you don't find any, that query gets a 0 for every measure (including MRR).
+
+#### Error analysis
+
+Start with a table showing where the correct answer ranked for each query, using each method. Then pick out at least 8 examples: 5 where semantic search wins, and 3 where TF-IDF wins or they both fail. Very few of the test queries fit into that second group, so feel free to write your own.
+
+For each example, tell me (in a sentence or two) why you think it turned out the way it did. After that, write a paragraph (150-250 words) about any patterns you see.
+
+#### Interactive demo
+
+Your `chat()` function should keep going until the user types "quit," and then end cleanly. I'd also like to see a sample conversation in your notebook. If `chat()` waits for somebody to type, though, "Run all" will get stuck, so the template has a way to pass in the messages ahead of time.
+
+#### Reflection
+
+There are four questions in the notebook for you to write about (300-500 words in total). Please use examples from your own project.
 
 ### Optional Bonus (+1 point each)
 
-Each problem set is scored out of 100 points, and you can earn up to +5 bonus points on top of that.
+Each problem set is scored out of 100 points, and you can earn up to +5 bonus points on top of that. There are four options here, so the most you can earn on this one is +4. To earn the point, the bonus has to work, and you need to explain it (what you did, and what you found).
 
 | Bonus | Points | Description |
-|-------|--------|-------------|
-| Multi-Turn Conversation | +1 | Implement ConversationManager for context tracking |
-| LLM-Based Generation | +1 | Use FLAN-T5 for response generation |
-| Hybrid Search | +1 | Combine TF-IDF and semantic scores |
+|-|-|-|
+| Multi-Turn Conversation | +1 | Implement `ConversationManager` to keep track of context |
+| LLM-Based Generation | +1 | Use FLAN-T5 to generate responses |
+| Hybrid Search | +1 | Combine the TF-IDF and semantic scores |
 | UMAP Visualization | +1 | Visualize the FAQ embedding space |
 
 ## Technical Requirements
 
-- All libraries are installed in the notebook
-- CPU is sufficient (Colab free tier works)
-- No API keys required
-- No external servers
+The notebook installs everything you'll need for the required parts (the UMAP bonus has its own install line). You can run it all on a CPU, so the free version of Colab is plenty. You won't need any API keys or external servers.
 
 ## Submission
 
@@ -75,21 +114,56 @@ Each problem set is scored out of 100 points, and you can earn up to +5 bonus po
 
 I'll make a private repository for you for this assignment, and GitHub will email you an invitation. You'll need to accept the invitation before you can see your repository (or push anything to it). If you can't find the email, try checking your spam folder. Invitations run out after a week, so if yours stops working, please let me know and I'll send you another one.
 
-Push your completed notebook to your private repository before the deadline.
+Your repository will be called `ContextLab/customer-service-bot-llm-course-YOUR_USERNAME`, and it starts out as a copy of [this template](https://github.com/ContextLab/customer-service-bot-llm-course).
 
-### Checklist
+### Turning In Your Notebook
 
-- All required functions implemented (no NotImplementedError)
-- Evaluation metrics computed with bar chart
-- Error analysis with 8+ examples
-- Reflection written (300-500 words)
-- All cells execute without errors
+Your repository already has a notebook in it, called `Assignment4_Customer_Service_Chatbot.ipynb`. That's the file you'll fill in and turn in. Please keep its name (and turn in just the one notebook), so that I know which file to grade!
 
-**Deadline:** February 15, 2027 at 11:59 PM EST
+**If you're working in Google Colab** (this is what I'd recommend):
+
+1. Go to your repository on GitHub and click on `Assignment4_Customer_Service_Chatbot.ipynb`. Then click the "Open in Colab" badge at the top.
+2. Click **Copy to Drive** (at the top of the page). The badge opens the class template, which you can't save changes to, so do this *before* you start working.
+3. Work on your copy. When you're ready to turn it in, choose **Runtime > Run all**, and make sure that everything runs without any errors.
+4. Choose **File > Save a copy in GitHub**. Select your repository and the `main` branch, change the file path to `Assignment4_Customer_Service_Chatbot.ipynb` (Colab adds "Copy_of_" to the beginning), and click **OK**.
+
+The first time you do this, Colab will ask to connect to your GitHub account. If your repository isn't in the list, open Colab's settings (the gear icon), click **GitHub**, and check "Access private repositories and organizations".
+
+**If you're working on your own computer**, clone your repository, work on the notebook there, and then push it:
+
+```bash
+git clone https://github.com/ContextLab/customer-service-bot-llm-course-YOUR_USERNAME.git
+cd customer-service-bot-llm-course-YOUR_USERNAME
+# ...work on Assignment4_Customer_Service_Chatbot.ipynb, and save it with its outputs...
+git add Assignment4_Customer_Service_Chatbot.ipynb
+git commit -m "Complete Assignment 4"
+git push
+```
+
+If any of this is new to you, my [GitHub tutorial](https://github.com/ContextLab/llm-course/blob/main/admin/github-tutorial.md) goes through each step.
+
+**However you turned it in, please check that it worked.** Open your repository on [github.com](https://github.com) and click on your notebook. You should see your finished work there, including the outputs of your code. If you can't see it, then I can't either! You don't need to turn in anything on Canvas.
+
+### Deadline
+
+This assignment is due on **February 15, 2027 at 11:59 PM EST**. I'll grade the last version you pushed before the deadline. Problem sets lose 10 points (out of 100) for each week late, rounded up to the nearest whole week. The [syllabus](https://context-lab.com/llm-course/syllabus/) has the details. Once you get your grade back, you can also revise your work and [ask for a regrade](https://github.com/ContextLab/llm-course/blob/main/admin/github-tutorial.md#asking-for-a-regrade) (once per problem set).
+
+### AI Disclaimer Statement
+
+Please fill in the "AI disclaimer" section at the end of your notebook. In a few sentences, tell me what you did versus what AI did. For example: *"I designed the experiments and wrote the discussion. Claude wrote the plotting code, which I tested and edited. I have reviewed everything in this submission."* If you didn't use AI, just say so. If you worked with anybody else, please list their names here too.
+
+### Before You Submit
+
+Please make sure that all of your outputs are saved in the notebook, because those are what the AI graders and I will look at. Figures need to be saved as ordinary pictures (e.g., from matplotlib, or DataMapPlot's static plots). An interactive figure (e.g., from plotly) won't show up unless you also save a static copy.
+
+- [ ] All of the required functions are implemented (no `NotImplementedError`)
+- [ ] All cells run from top to bottom without errors, and their outputs are saved
+- [ ] The evaluation covers both search methods, and includes a bar chart
+- [ ] There are 8+ examples (each with an explanation), and an analysis paragraph
+- [ ] There's a sample conversation
+- [ ] The reflection is written (300-500 words)
+- [ ] The AI disclaimer is filled in
 
 ## Questions?
 
-1. Check this README and notebook markdown cells
-2. Review Lecture 17 slides
-3. Post in the course Discord
-4. Attend office hours
+This page and the notebook should cover most of what you need, and the Lecture 17 slides go through RAG in more detail. If you're still stuck, please ask on our course Discord or come to office hours!
