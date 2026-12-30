@@ -37,6 +37,8 @@ The notebook will download two files for you:
 
 If you meet all of the requirements, you'll earn a solid "B." To move into (potential) "A" territory, you'll need to go above and beyond, or go especially deep into one or more parts of the assignment. If you're not sure what that might look like, please ask me!
 
+Your notebook is scored out of 100 points, using the table below. That score counts for 60 of the 100 points for this assignment, and your presentation is worth the other 40. For example, if you earn 90 points for your notebook and 34 for your presentation, your grade would be 0.6 × 90 + 34 = 88. (The "Interactive Demo" in the table is part of your notebook. It's separate from your live presentation.)
+
 ### Required (100 points)
 
 | Component | Points | Description |
@@ -104,6 +106,31 @@ Each problem set is scored out of 100 points, and you can earn up to +5 bonus po
 | Hybrid Search | +1 | Combine the TF-IDF and semantic scores |
 | UMAP Visualization | +1 | Visualize the FAQ embedding space |
 
+## Presenting Your Work (40 points)
+
+You'll present this assignment during the X-hour on **Thursday, February 18 (12:15–1:05)**. You'll have about 10 minutes:
+
+1. **Run your chatbot live** (about 4 minutes, 10 points). Show us how it answers a few questions, using the "Live demo" section of your notebook. Please also share a link, so that the whole class can ask their own questions.
+2. **Explain a hard part of this assignment on the whiteboard** (about 3 minutes, 20 points). I'll choose the part at random, and you'll find out what it is when you get to the whiteboard. Everyone will get a different part. You won't be able to use notes, your laptop, or AI.
+3. **Answer questions** from me and your classmates (about 2 minutes, 10 points).
+
+The best way to prepare is to make sure that you understand how *all* of your notebook works. Try explaining each part out loud, without looking at your code!
+
+### Sharing Your Demo
+
+Your repository is private, so your classmates can't open it. To make a link that they can use:
+
+1. In Colab, choose **File > Save a copy in Drive**.
+2. In the copy, keep the setup, the knowledge base, both searches, `generate_response()`, `chat()`, and the "Live demo" section. Delete everything else (e.g., your evaluation, examples, and reflection).
+3. Uncomment the last line of the demo.
+4. Click **Share**, change "Restricted" to "Anyone with the link", and copy the link.
+5. Open the link in a private browser window to make sure that it opens. Then run the whole copy in a fresh session. It should be ready to use in less than 2 minutes.
+6. Post your link on Discord on the day of the session, before 12:15.
+
+If your notebook is late, or if you can't make it to the session, you'll present to me during an office hour within 1 week of the X-hour. The [syllabus](https://context-lab.com/llm-course/syllabus/) has the details.
+
+---
+
 ## Technical Requirements
 
 The notebook installs everything you'll need for the required parts (the UMAP bonus has its own install line). You can run it all on a CPU, so the free version of Colab is plenty. You won't need any API keys or external servers.
@@ -162,6 +189,7 @@ Please make sure that all of your outputs are saved in the notebook, because tho
 - [ ] There are 8+ examples (each with an explanation), and an analysis paragraph
 - [ ] There's a sample conversation
 - [ ] The reflection is written (300-500 words)
+- [ ] The "Live demo" section works
 - [ ] The AI disclaimer is filled in
 
 ## Questions?

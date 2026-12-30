@@ -17,6 +17,7 @@ This is Assignment 4 for PSYC 51.17 (Models of Language and Communication) at Da
 
 ## Working with the student
 
+- The student will present this assignment to the class: they run the "Live demo" section, explain a part of the assignment on a whiteboard without notes or AI, and answer questions. They won't know which part ahead of time, so help them understand all of it.
 - The student has to understand everything they turn in, and may be asked to explain it. Explain the code you write, and check that they follow it.
 - Remind the student to fill in the "AI disclaimer" section at the end of the notebook, and be ready to tell them which parts you did.
 - Don't make up results or examples. Anything reported in the notebook should come from code that ran there.
