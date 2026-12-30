@@ -24,7 +24,7 @@ I designed this to be about a week of work, and you'll have ten days to do it (F
 - Implement retrieval using cosine similarity (the same approach we'll cover in Lecture 17)
 - Compare semantic search with keyword matching
 - Build a working RAG-style chatbot that uses templates to generate its responses
-- Evaluate retrieval quality using accuracy at k and MRR
+- Evaluate retrieval quality using accuracy at k (how often a relevant entry is in the top k results) and mean reciprocal rank (MRR, the average of 1/rank for the first relevant entry)
 
 ## Dataset
 
