@@ -264,7 +264,7 @@ You're encouraged to use ChatGPT, Claude, or Copilot to:
 
 You must:
 - Understand all of the code you submit
-- Write your own explanations, analysis paragraph, and reflection
+- Write your own explanations, analyses, and reflections, in your own words and without using AI
 - Tell me what AI did, in your [AI disclaimer](#ai-disclaimer-statement)
 
 The [syllabus](https://context-lab.com/llm-course/syllabus/) has the full AI policy, including what happens if somebody doesn't follow it.
