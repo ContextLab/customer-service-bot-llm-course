@@ -26,7 +26,7 @@ This is Assignment 4 for PSYC 51.17 (Models of Language and Communication) at Da
 ## Running the notebook
 
 - It runs in Google Colab or locally, and a CPU is enough. It doesn't need any API keys.
-- It should run from top to bottom without errors, and its outputs need to be saved in the file. Don't leave an active call to `input()` in a cell, since "Run all" will get stuck there.
+- It should run from top to bottom without errors, and its outputs need to be saved in the file. Don't leave an active call to `input()` in a cell (except for `chat()` in the "Live demo" section), since "Run all" will get stuck there.
 
 ## Technical notes
 

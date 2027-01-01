@@ -79,16 +79,16 @@
   {
     "id": "test_012",
     "query": "I need to download my data as a spreadsheet",
-    "relevant_ids": ["faq_019", "faq_026"],
+    "relevant_ids": ["faq_019"],
     "category": "product_features",
-    "notes": "Tests export functionality - 'spreadsheet' should match CSV/Excel"
+    "notes": "Tests export functionality - 'download' should match exporting, not importing"
   },
   {
     "id": "test_013",
     "query": "Does this work with Slack?",
     "relevant_ids": ["faq_020"],
     "category": "product_features",
-    "notes": "Tests exact keyword match for integrations"
+    "notes": "Tests a product name that only shows up in the answer, not in the FAQ question"
   },
   {
     "id": "test_014",

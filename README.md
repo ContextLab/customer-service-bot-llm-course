@@ -18,6 +18,15 @@ In this assignment, you'll build a customer service chatbot for a (fictional) co
 
 I designed this to be about a week of work, and you'll have ten days to do it (February 5 to February 15). We won't get to RAG in class until Lecture 17 (February 12), but please don't wait until then to start! Parts 1 and 2 build on the embeddings from Lectures 11 and 12, so you can do those right away.
 
+### Try It First
+
+Before you start coding, I'd suggest spending a few minutes with two of my demos:
+
+- **[Semantic search](https://context-lab.com/llm-course/demos/semantic-search/)** (for Parts 1, 2, and 4). Search for "shipwreck". Keyword search doesn't find anything, but semantic search does. Why? Then try "how to reset a wifi password", which none of the articles explain. You'll still get results! That's why your chatbot needs to know when to say "I don't know."
+- **[Retrieval augmented generation](https://context-lab.com/llm-course/demos/rag/)** (for Part 3). Try the experiments called "Different words, same meaning" and "No answer in the documents", and compare the similarity scores.
+
+The demo's keyword search uses a method called BM25, which is a close relative of TF-IDF. The second demo uses a language model to write its answers. Yours will use templates instead (unless you try the FLAN-T5 bonus).
+
 ## Learning Objectives
 
 By the end of this assignment, you will be able to:
@@ -56,7 +65,7 @@ Please leave `all-MiniLM-L6-v2` as the model that `semantic_search()` uses. The 
 
 ## Part 2: TF-IDF Baseline (10 points)
 
-Fit your baseline to the FAQ, process the user's question in the same way, and return your results in the same format as `semantic_search()`. You should always return `top_k` results, even when some of the scores are 0. (If a question doesn't share any words with the FAQ, then *all* of the scores will be 0 and the order is arbitrary. Keep an eye out for that when you look at your results.)
+The notebook fits the baseline to the FAQ *questions* for you (that's the same text that semantic search uses). Process the user's question in the same way, and return your results in the same format as `semantic_search()`. You should always return `top_k` results, even when some of the scores are 0. (If a question doesn't share any words with the FAQ, then *all* of the scores will be 0 and the order is arbitrary. Keep an eye out for that when you look at your results.)
 
 ### Deliverables for Part 2
 - A working `tfidf_search()` function that uses scikit-learn
@@ -92,7 +101,7 @@ To score a query, ask the search function for as many results as your largest k 
 
 ## Part 5: Error Analysis (10 points)
 
-Start with a table showing where the correct answer ranked for each query, using each method. Then pick out at least 8 examples: 5 where semantic search wins, and 3 where TF-IDF wins or they both fail. Very few of the test queries fit into that second group, so feel free to write your own.
+Start with a table showing where the correct answer ranked for each query, using each method. Then pick out at least 8 examples: 5 where semantic search wins, and 3 where TF-IDF wins or they both fail. You probably won't find any test queries that fit into that second group, so please write your own. (By "fail," I mean that none of the relevant entries are in the top 5.)
 
 For each example, tell me (in a sentence or two) why you think it turned out the way it did. After that, write a paragraph (150-250 words) about any patterns you see.
 
@@ -137,7 +146,7 @@ Your repository already has a notebook in it, called `Assignment4_Customer_Servi
 
 1. Go to your repository on GitHub and click on `Assignment4_Customer_Service_Chatbot.ipynb`. Then click the "Open in Colab" badge at the top.
 2. Click **Copy to Drive** (at the top of the page). The badge opens the class template, which you can't save changes to, so do this *before* you start working.
-3. Work on your copy. When you're ready to turn it in, choose **Runtime > Run all**, and make sure that everything runs without any errors.
+3. Work on your copy. When you're ready to turn it in, choose **Runtime > Run all**, and make sure that everything runs without any errors. The last cell (your live demo) will wait for you to type something. Type "quit" to finish.
 4. Choose **File > Save a copy in GitHub**. Select your repository and the `main` branch, change the file path to `Assignment4_Customer_Service_Chatbot.ipynb` (Colab adds "Copy_of_" to the beginning), and click **OK**.
 
 The first time you do this, Colab will ask to connect to your GitHub account. If your repository isn't in the list, open Colab's settings (the gear icon), click **GitHub**, and check "Access private repositories and organizations".
@@ -254,7 +263,7 @@ Try each function on something tiny, where you can work out the answer by hand. 
 
 ## Using AI
 
-You're encouraged to use ChatGPT, Claude, or Copilot to:
+You're encouraged to use Claude, ChatGPT, Gemini, or any other AI tool (including models that run on your own computer) ([here's how to set one up](https://context-lab.com/llm-course/coding-agents/)) to:
 - Debug errors and understand library APIs
 - Generate boilerplate code
 - Explain concepts (e.g., cosine similarity, TF-IDF, or MRR)
