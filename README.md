@@ -189,21 +189,18 @@ Please make sure that all of your outputs are saved in the notebook, because tho
 You'll present this assignment during the X-hour on **Thursday, February 18 (12:15–1:05)**. You'll have about 10 minutes:
 
 1. **Run your chatbot live** (about 3 minutes, 10 points). Show us how it answers a few questions, using the "Live demo" section of your notebook. Please also share a link, so that the whole class can ask their own questions.
-2. **Walk us through part of your code** (about 5 minutes, 25 points). I'll choose the part at random, and you'll find out what it is when it's your turn. Everyone will get a different part. You'll put your notebook on the screen, and tell us what the idea is, how *your* code carries it out, what you tested, and how we can see that it works. You can run your code and draw on the whiteboard, but you won't be able to use notes or AI. Have your full notebook open and already run before class starts (the copy that you share for the demo won't have everything in it).
+2. **Walk us through part of your code** (about 5 minutes, 25 points). I'll choose the part at random, and you'll find out what it is when it's your turn. Everyone will get a different part. You'll put your notebook on the screen, and tell us what the idea is, how *your* code carries it out, what you tested, and how we can see that it works. You can run your code and draw on the whiteboard, but you won't be able to use notes or AI. Have your notebook open and already run before class starts.
 3. **Answer questions** from me and your classmates (about 2 minutes, 15 points).
 
 The best way to prepare is to make sure that you understand how *all* of your notebook works. Try explaining each part out loud, without looking at your code!
 
 ### Sharing Your Demo
 
-Your repository is private, so your classmates can't open it. To make a link that they can use:
+You'll share the same notebook that you turn in, so you don't need to make a separate version. (My grading tools skip the "Live demo" section, so it's fine for the last line to wait for somebody to type.)
 
-1. In Colab, choose **File > Save a copy in Drive**.
-2. In the copy, keep the setup, the knowledge base, both searches, `generate_response()`, `chat()`, and the "Live demo" section. Delete everything else (e.g., your evaluation, examples, and reflection).
-3. Uncomment the last line of the demo.
-4. Click **Share**, change "Restricted" to "Anyone with the link", and copy the link.
-5. Open the link in a private browser window to make sure that it opens. Then run the whole copy in a fresh session. It should be ready to use in less than 2 minutes.
-6. Post your link on Discord on the day of the session, before 12:15.
+1. Open your copy of the notebook in Colab (the one in your Google Drive). Click **Share**, change "Restricted" to "Anyone with the link", and copy the link.
+2. Test it the way your classmates will use it. Open the link in a private browser window, and sign in to Colab. Then run only the setup, the knowledge base, both searches, `generate_response()`, `chat()`, and the "Live demo" section. It should be ready to use in less than 2 minutes.
+3. Post your link on Discord on the day of the session, before 12:15, and tell everybody which sections to run.
 
 If your notebook is late, or if you can't make it to the session, you'll present to me during an office hour within 1 week of the X-hour. The [syllabus](https://context-lab.com/llm-course/syllabus/) has the details.
 
